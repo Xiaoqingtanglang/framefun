@@ -1,0 +1,9 @@
+node_modules/
+app.html
+site/index.html
+*.exe
+*.mp4
+*.jpg
+*.gif
+*.webm
+.env*
