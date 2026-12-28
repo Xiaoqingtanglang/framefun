@@ -1,5 +1,5 @@
 const prefix='framefun-'+self.registration.scope;
-const version=prefix+'-1.0.0';
+const version=prefix+'-1.0.1';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version);
  await cache.addAll(['./index.html','./app.webmanifest','./icon192.png','./icon512.png']);
