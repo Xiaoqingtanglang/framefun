@@ -211,6 +211,21 @@ $('make').onclick=()=>task('正在制作表情包',async()=>{
 import {setupCapture} from './record.js';
 setupCapture(accept);
 config();page(0);
+if(window.FrameSave){
+ $('record').innerHTML='<span class="redDot"></span>录屏导入';
+ $('choose').innerHTML='＋ 选择照片或视频';
+}else if(document.querySelector('link[rel=manifest]')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){
+ const install=document.createElement('button');install.className='plain';install.style.cssText='display:flex;margin:12px auto 0;color:#206653;text-decoration:underline';install.textContent='安装到手机';
+ $('start').append(install);
+ let prompt;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e});
+ install.onclick=async()=>{
+  if(prompt){await prompt.prompt();prompt=null;return}
+  const d=document.createElement('dialog');
+  d.innerHTML='<h2>安装帧趣</h2><p>iPhone 请用 Safari 打开本页，轻点「分享」，选择「添加到主屏幕」，开启「作为网页 App 打开」后添加。</p><p>安卓可在浏览器菜单中选「安装应用」或「添加到主屏幕」。</p><p>首次从桌面打开时请保持联网，在「使用帮助」中确认离线缓存完成。</p><button class="primary">知道了</button>';
+  document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()
+ }
+}
 if(document.querySelector('link[rel=manifest]')&&'serviceWorker' in navigator&&isSecureContext){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('offline').textContent='已在本机缓存，可添加到主屏幕后离线使用。').catch(()=>$('offline').textContent='离线缓存不可用，请保留应用文件。')
 }else $('offline').textContent='应用与识别模型已打包。处理素材期间不需要联网。';

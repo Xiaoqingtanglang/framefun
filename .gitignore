@@ -7,3 +7,9 @@ site/index.html
 *.gif
 *.webm
 .env*
+*.jks
+*.p12
+*.keystore
+*.apk
+*.idsig
+android/out/

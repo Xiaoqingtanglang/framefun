@@ -1,24 +1,25 @@
-# 帧趣 · 表情包工坊
+# 帧趣 2.0 · 表情包工坊
 
-从一段录屏、视频或照片中制作 GIF 动图和 PNG 表情。人物检测、取景和导出都在本机完成，素材无需上传。
+用手机把照片和录屏做成 GIF 或 PNG。素材留在设备上，无需电脑、账号或配对。
 
-## 下载 1.1
+[安卓下载安装包](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.apk) · [iPhone / 手机网页安装](https://xiaoqingtanglang.github.io/framefun/) · [全部下载](https://github.com/Xiaoqingtanglang/framefun/releases/tag/v2.0.0)
 
-| 文件 | 用法 |
-| --- | --- |
-| [电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.1.0/FrameFun.html) | 下载后用 Edge 或 Chrome 打开，无须安装 |
-| [手机连接工具](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.1.0/FrameFun-Link.exe) | 在 Windows 上运行，手机连接同一个可信 Wi-Fi 后扫码打开。工具未经数字签名 |
-| [使用指南](指南.txt) | 查看录屏、导入、调整和保存步骤 |
-| [网页版部署包](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.1.0/FrameFun-Web.zip) | 解压后放在 HTTPS 静态站点，支持添加到主屏幕 |
+<img src="preview.png" width="300" alt="帧趣手机界面预览">
 
-## 第一次使用
+## 手机上手
 
-1. 选聊天版（240 × 240）或高清版（400 × 400），再选 GIF 或 PNG。
-2. 导入视频或照片。也可以点「录屏制作」，选择窗口，录完点「停止并导入」。浏览器不支持直接录屏时，按提示使用系统录屏。
-3. 检查人物取景框。视频默认选开头最多三秒，可以调整时间或点「自动拆分动作」提取多个候选片段。
-4. 预览后选择文件夹保存，或使用下载、系统分享。具体选项取决于浏览器。
+- 安卓 8.0 及以上，下载 APK 并安装。模型已内置，应用不申请联网权限。需要可用的现代 Android System WebView。安卓文件选取和保存使用系统文件窗口。
+- iPhone 用 Safari 打开安装页，轻点分享、添加到主屏幕，按系统提示作为网页 App 打开。从主屏幕首次启动时保持联网，在使用帮助中确认已缓存。清理缓存后需要重新联网加载。
+- 选择高清版或聊天版，再选择 GIF 或 PNG。用系统录屏后从相册或文件中选取素材。自动识别或分段不准时可手动调整。安卓可保存单个文件或整组 ZIP，网页端可使用系统分享或下载。
+- [电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.html) 保留浏览器录屏。旧 Windows 连接工具仅用于兼容历史版本，手机端无需使用。
 
-自动拆分依赖画面变化，可能漏掉动作或选中静止画面。游戏角色、遮挡和多人场景建议手动核对。手机连接工具仅提供应用文件，页面加载后可以关闭电脑连接窗口。
+## 安卓构建
+
+先按下方步骤生成 app.html。准备 JDK 21、Android SDK Build Tools 35 和 API 35 的 android.jar，设置本地环境变量 FRAME_PASS 并使用自己的签名库。不要提交签名库和密码。
+
+`python android/build.py <build-tools目录> <android.jar路径> <签名库路径> <输出APK路径>`
+
+运行 node logo.cjs 可在 Windows Edge 中用 valley.svg 重新生成图标。mobile-test.cjs 使用模拟桥接接口和外部测试视频，不包含用户素材。此次已完成浏览器触控模拟及 APK 签名校验，未在实体安卓和 iPhone 上验证。
 
 ## 开发说明
 
