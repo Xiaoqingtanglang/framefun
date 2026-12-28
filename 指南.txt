@@ -1,11 +1,11 @@
-帧趣 2.0
+帧趣 1.0
 
 
 
 - 安卓 8.0 及以上，下载 APK 并安装。模型已内置，应用不申请联网权限。需要可用的现代 Android System WebView。安卓文件选取和保存使用系统文件窗口。
 - iPhone 用 Safari 打开安装页，轻点分享、添加到主屏幕，按系统提示作为网页 App 打开。从主屏幕首次启动时保持联网，在使用帮助中确认已缓存。清理缓存后需要重新联网加载。
 - 选择高清版或聊天版，再选择 GIF 或 PNG。用系统录屏后从相册或文件中选取素材。自动识别或分段不准时可手动调整。安卓可保存单个文件或整组 ZIP，网页端可使用系统分享或下载。
-- [电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.html) 保留浏览器录屏。旧 Windows 连接工具仅用于兼容历史版本，手机端无需使用。
+- [电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0.html) 保留浏览器录屏。旧 Windows 连接工具仅用于兼容历史版本，手机端无需使用。
 
 电脑浏览器录屏
 1. 在帧趣首页选清晰度和格式。打开游戏或视频，停在想录的动作之前。

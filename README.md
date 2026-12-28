@@ -1,16 +1,18 @@
-# 帧趣 2.0 · 手机和电脑都能用的表情包制作工具
+# 帧趣 1.0 · 手机和电脑都能用的表情包制作工具
 
 用照片、视频或录屏制作 **GIF 动图和 PNG 静图**。帧趣能自动识别人物、跟随移动、按动作拆分视频。你可以调整取景框、挑选片段、加上文字，再单张保存或打包下载。素材在自己的设备上处理，无需注册。
 
-[电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.html) · [安卓安装包](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.apk) · [iPhone 和浏览器在线使用](https://xiaoqingtanglang.github.io/framefun/) · [全部下载](https://github.com/Xiaoqingtanglang/framefun/releases/tag/v2.0.0)
+[电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0.html) · [安卓安装包](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0.apk) · [iPhone 和浏览器在线使用](https://xiaoqingtanglang.github.io/framefun/) · [全部下载](https://github.com/Xiaoqingtanglang/framefun/releases/tag/v1.0.0)
+
+当前正式版为 **v1.0.0**，沿用此前发布的双端功能。旧版用户可以直接更新，安卓无需卸载。
 
 ## 30 秒看懂怎么做表情包
 
 这段演示用一段 14 秒的游戏录屏做出了 4 张 GIF。点击封面下载宣传片，看看如何选取人物、拆分动作和保存整组表情。
 
-[<img src="docs/cover-3x4.jpg" width="300" alt="帧趣 2.0 宣传片，自己做表情包，手机电脑都能用">](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0-demo.mp4)
+[<img src="docs/cover-3x4.jpg" width="300" alt="帧趣 1.0 宣传片，自己做表情包，手机电脑都能用">](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0-demo.mp4)
 
-[下载宣传片 MP4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0-demo.mp4) · [竖屏封面 9:16](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-cover-9x16.jpg) · [图文封面 3:4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-cover-3x4.jpg)
+[下载宣传片 MP4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0-demo.mp4) · [竖屏封面 9:16](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-cover-9x16.jpg) · [图文封面 3:4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-cover-3x4.jpg)
 
 ## 选一个设备开始
 
