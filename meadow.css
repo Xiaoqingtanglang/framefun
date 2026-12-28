@@ -8,3 +8,5 @@ body{min-height:100vh;background:radial-gradient(#dce9cc 1px,transparent 1.6px) 
 @media(max-width:610px){.steps{gap:7px;margin:17px auto}.steps em{width:17px}.heading h1{top:27%}.heading p{top:59%}.options{margin:8px 0 13px}.options small{font-size:12px}.settings .options button{padding-left:12px}.view .row{gap:5px}.top .plain{font-size:13px}.sourceButtons{gap:10px}#drop{padding:6px 0}#drop #record,#drop #choose{font-size:15px;padding-inline:7px}#desc{font-size:12px}.tools input{height:36px}#add,#retry,#back,#play,#reset{min-height:44px}}
 @media(max-width:360px){.privacy i{display:none}.top .actions{gap:3px}.heading h1{font-size:23px}.heading p{font-size:10px}.settings{padding:12px}.settings .options button{padding-left:8px}.options small{font-size:11px}#drop #record,#drop #choose{font-size:13px}}
 
+
+.brand{white-space:nowrap}@media(max-width:440px){.brand{font-size:17px;gap:5px}}@media(max-width:370px){.privacy{display:none!important}}

@@ -203,7 +203,7 @@ $('make').onclick=()=>task('正在制作表情包',async()=>{
   for(const [i,job] of jobs.entries()){
    const blob=await encode(job,options,(f,msg)=>status((i+f)/jobs.length,'第 '+(i+1)+' / '+jobs.length+' 张 · '+msg));
    status((i+1)/jobs.length,'正在整理文件…');
-   files.push(new File([blob],'帧趣-'+String(i+1).padStart(2,'0')+'.'+format,{type:blob.type}));await tick()
+   files.push(new File([blob],'FrameFun-'+String(i+1).padStart(2,'0')+'.'+format,{type:blob.type}));await tick()
   }
   status(1,'完成');showResults(files,n);page(2)
  }finally{if(!$('editor').hidden)select(index)}
@@ -222,7 +222,7 @@ if(window.FrameSave){
  install.onclick=async()=>{
   if(prompt){await prompt.prompt();prompt=null;return}
   const d=document.createElement('dialog');
-  d.innerHTML='<h2>安装帧趣</h2><p>iPhone 请用 Safari 打开本页，轻点「分享」，选择「添加到主屏幕」，开启「作为网页 App 打开」后添加。</p><p>安卓可在浏览器菜单中选「安装应用」或「添加到主屏幕」。</p><p>首次从桌面打开时请保持联网，在「使用帮助」中确认离线缓存完成。</p><button class="primary">知道了</button>';
+  d.innerHTML='<h2>安装FrameFun</h2><p>iPhone 请用 Safari 打开本页，轻点「分享」，选择「添加到主屏幕」，开启「作为网页 App 打开」后添加。</p><p>安卓可在浏览器菜单中选「安装应用」或「添加到主屏幕」。</p><p>首次从桌面打开时请保持联网，在「使用帮助」中确认离线缓存完成。</p><button class="primary">知道了</button>';
   document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()
  }
 }

@@ -75,7 +75,7 @@ export function showResults(files,n){
   let count=0;$('pickFolder').disabled=true;
   try{
    const root=await window.showDirectoryPicker({mode:'readwrite'});
-   const name='帧趣-'+stamp+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
+   const name='FrameFun-'+stamp+'-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
    const folder=await root.getDirectoryHandle(name,{create:true});
    for(const f of files){await write(await folder.getFileHandle(f.name,{create:true}),f);count++;$('saved').textContent='正在保存 '+count+' / '+files.length}
    $('saved').textContent='已保存 '+count+' 张到 '+root.name+' / '+name;
@@ -84,7 +84,7 @@ export function showResults(files,n){
  };
  $('download').onclick=async()=>{
   if(files.length===1)return native?storeFile(files[0]):download(results[0].url,files[0].name);
-  const name='帧趣-'+stamp+'.zip';let handle;
+  const name='FrameFun-'+stamp+'.zip';let handle;
   $('download').disabled=true;
   try{
    if(!native&&window.showSaveFilePicker)try{handle=await window.showSaveFilePicker({suggestedName:name})}catch(e){if(e.name==='AbortError')return}

@@ -9,7 +9,7 @@ export function setupCapture(accept){
  /Mac/.test(ua)?'按 Shift + Command + 5，选择录制区域并点「录制」。播放动作后点菜单栏的停止按钮。':
  /Windows/.test(ua)?'打开要录制的游戏或应用，按 Win + Alt + R 开始，再按一次停止。若系统启用了 Xbox Game Bar，可在「视频」里的「捕获」文件夹找到录像。':
  '使用设备自带的屏幕录制工具，录下需要的动作并保存。';
- $('sysText').textContent=guide+'\n\n回到帧趣，点下方按钮，在相册或文件中选取刚才的视频。';
+ $('sysText').textContent=guide+'\n\n回到FrameFun，点下方按钮，在相册或文件中选取刚才的视频。';
  let session=null;
  function showGuide(message='',fallback=false){
   $('capGuide').hidden=false;$('live').hidden=true;$('capClose').hidden=false;
@@ -62,7 +62,7 @@ export function setupCapture(accept){
      const type=(s.chunks[0].type||s.rec.mimeType).split(';')[0];
      let blob=new Blob(s.chunks,{type});
      if(type==='video/webm')blob=await fixDuration(blob,ms,{logger:false});
-     const file=new File([blob],'我的录屏.'+(type==='video/mp4'?'mp4':'webm'),{type});
+     const file=new File([blob],'Recording.'+(type==='video/mp4'?'mp4':'webm'),{type});
      session=null;dialog.close();accept([file])
     }catch{session=null;showGuide('没有获得可用的视频，请多录几秒，或使用系统录屏。',true)}
    };

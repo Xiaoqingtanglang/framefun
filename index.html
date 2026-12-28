@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f7fb"><title>帧趣 1.0 · 表情包工坊</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f7fb"><title>FrameFun 1.0</title>
 <!--INSTALL--><style>/*STYLE*/</style></head>
 <body>
 <header><div class="top">
-<div class="brand"><svg width="38" height="38" viewBox="0 0 42 42"><rect x="3" y="3" width="36" height="36" rx="12" transform="rotate(-8 21 21)" fill="#6743ed"/><path stroke="white" stroke-width="3.4" stroke-linecap="round" fill="none" d="M14 16v3m12-5v3M13 25q9 9 16-2"/><path fill="#dcfa84" d="M35 0q0 7 7 8-7 1-7 8-1-7-8-8 7-1 8-8"/></svg>帧趣 1.0<span>表情包工坊</span></div>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 42 42"><rect x="3" y="3" width="36" height="36" rx="12" transform="rotate(-8 21 21)" fill="#6743ed"/><path stroke="white" stroke-width="3.4" stroke-linecap="round" fill="none" d="M14 16v3m12-5v3M13 25q9 9 16-2"/><path fill="#dcfa84" d="M35 0q0 7 7 8-7 1-7 8-1-7-8-8 7-1 8-8"/></svg>FrameFun 1.0<span>Sticker Studio</span></div>
 <div class="actions"><span class="privacy"><i data-i="shield"></i>仅在本机处理</span><button class="plain" id="help"><i data-i="help"></i>使用帮助</button></div>
 </div></header>
 <main><div class="steps"><span><b>1</b>导入素材</span><em></em><span><b>2</b>调整画面</span><em></em><span><b>3</b>保存表情</span></div>
@@ -71,7 +71,7 @@
 <dialog id="how"><h2>使用帮助</h2><h3>导入与识别</h3><p>照片可多选。浏览器需要能播放所选视频，无法读取时请换用 H.264 编码的 MP4。人物识别使用本机模型，游戏角色或遮挡可能导致漏检。拖动取景框并调整范围即可手动选人。</p>
 <h3>视频与图片</h3><p>选择 GIF 时，设置片段起点和终点。自动拆分会按画面变化推荐多个动作，请核对后再制作。选择 PNG 时，每项保存进度条所在画面。单张照片可添加动态效果，多张可做轮播。</p>
 <h3>保存到设备</h3><p>支持文件夹选择时可直接写入。其他设备请使用系统分享、存储到文件或下载。若浏览器直接下载，可在设置中开启下载前询问位置。保存前请不要关闭页面。</p>
-<p id="offline"></p><button class="primary" id="understand">知道了</button></dialog>
+<details><summary>免费使用 · 源码公开 · 禁止商用</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">/*LICENSE*/</div></details><p id="offline"></p><button class="primary" id="understand">知道了</button></dialog>
 <dialog id="busy"><h2 id="doing"></h2><progress id="progress" max="1"></progress><p id="detail"></p><button class="soft" id="stop">取消</button></dialog>
 <dialog id="confirm"><h2>重新生成动作清单？</h2><p>分析完成后将替换当前清单和取景设置。中途取消会保留已有调整。</p><div class="actions"><button class="soft" id="no">取消</button><button class="primary" id="yes">继续</button></div></dialog>
 <div id="toast" hidden role="alert"></div>

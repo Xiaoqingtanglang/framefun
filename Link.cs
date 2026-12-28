@@ -44,7 +44,7 @@ class LocalLink {
    bool test=args.Length>0&&args[0]=="--selftest";
    app=Resource("app");key=Guid.NewGuid().ToString("N");lan=IPAddress.Loopback;
    if(!test){
-    Console.Title="帧趣 · 手机连接";
+    Console.Title="FrameFun · 手机连接";
     Console.WriteLine("仅在可信家庭 Wi-Fi 中使用。程序只提供应用文件，不接收手机素材。");
     var choices=new List<IPAddress>();
     foreach(var nic in NetworkInterface.GetAllNetworkInterfaces()){
@@ -63,7 +63,7 @@ class LocalLink {
    var local=new TcpListener(IPAddress.Loopback,0);local.Start(8);
    port=((IPEndPoint)local.LocalEndpoint).Port;
    var remote=test?null:new TcpListener(lan,port);if(remote!=null)remote.Start(8);
-   page=Encoding.UTF8.GetBytes("<!doctype html><html lang=zh-CN><meta charset=utf-8><title>帧趣 · 手机连接</title><style>body{text-align:center;margin:10vh auto;font:16px/1.7 Microsoft YaHei,sans-serif;background:#f6f5fa;color:#242036}img{display:block;margin:auto;border-radius:16px}b{color:#6540e7}p{max-width:570px;margin:12px auto}</style><h1>帧趣 · 手机连接</h1><p>手机和电脑连接同一个可信 Wi-Fi，用手机浏览器扫描下方二维码。</p><div id=code></div><b>"+Address()+"</b><p>手机打开制作页后可关闭电脑上的连接窗口。素材仅在手机上处理。地址将在 10 分钟后失效。</p><script>"+Encoding.UTF8.GetString(Resource("qr"))+"\nvar q=qrcode(0,'M');q.addData('"+Address()+"');q.make();document.getElementById('code').innerHTML=q.createImgTag(7,28);</script></html>");
+   page=Encoding.UTF8.GetBytes("<!doctype html><html lang=zh-CN><meta charset=utf-8><title>FrameFun · 手机连接</title><style>body{text-align:center;margin:10vh auto;font:16px/1.7 Microsoft YaHei,sans-serif;background:#f6f5fa;color:#242036}img{display:block;margin:auto;border-radius:16px}b{color:#6540e7}p{max-width:570px;margin:12px auto}</style><h1>FrameFun · 手机连接</h1><p>手机和电脑连接同一个可信 Wi-Fi，用手机浏览器扫描下方二维码。</p><div id=code></div><b>"+Address()+"</b><p>手机打开制作页后可关闭电脑上的连接窗口。素材仅在手机上处理。地址将在 10 分钟后失效。</p><script>"+Encoding.UTF8.GetString(Resource("qr"))+"\nvar q=qrcode(0,'M');q.addData('"+Address()+"');q.make();document.getElementById('code').innerHTML=q.createImgTag(7,28);</script></html>");
    string host="http://127.0.0.1:"+port+"/"+key+"/";
    if(test){
     var t=new Thread(()=>{for(int i=0;i<3;i++)Serve(local.AcceptTcpClient());});t.IsBackground=true;t.Start();

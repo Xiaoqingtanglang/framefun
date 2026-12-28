@@ -83,6 +83,6 @@ public class MainActivity extends Activity {
    }catch(Exception e){saving=false;signal(-1);}
   }
  }
- public void onBackPressed(){new AlertDialog.Builder(this).setMessage("退出帧趣？未保存的表情会丢失。").setNegativeButton("继续制作",null).setPositiveButton("退出",(a,b)->finish()).show();}
+ public void onBackPressed(){new AlertDialog.Builder(this).setMessage("退出FrameFun？未保存的表情会丢失。").setNegativeButton("继续制作",null).setPositiveButton("退出",(a,b)->finish()).show();}
  protected void onDestroy(){closeOutput();view.destroy();view=null;super.onDestroy();}
 }

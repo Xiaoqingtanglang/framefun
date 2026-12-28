@@ -1,18 +1,24 @@
-# 帧趣 1.0 · 手机和电脑都能用的表情包制作工具
+# FrameFun 1.0 · 免费制作表情包，源码公开，禁止商用
 
-用照片、视频或录屏制作 **GIF 动图和 PNG 静图**。帧趣能自动识别人物、跟随移动、按动作拆分视频。你可以调整取景框、挑选片段、加上文字，再单张保存或打包下载。素材在自己的设备上处理，无需注册。
+**手机和电脑均可使用。** 用照片、视频或录屏制作 **GIF 动图和 PNG 静图**。FrameFun 能自动识别人物、跟随移动、按动作拆分视频。你可以调整取景框、挑选片段、加上文字，再单张保存或打包下载。素材在自己的设备上处理，无需注册。
 
-[电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0.html) · [安卓安装包](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0.apk) · [iPhone 和浏览器在线使用](https://xiaoqingtanglang.github.io/framefun/) · [全部下载](https://github.com/Xiaoqingtanglang/framefun/releases/tag/v1.0.0)
+[电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-1.0.1.html) · [安卓安装包](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-1.0.1.apk) · [iPhone 和浏览器在线使用](https://xiaoqingtanglang.github.io/framefun/) · [全部下载](https://github.com/Xiaoqingtanglang/framefun/releases/tag/v1.0.1)
 
-当前正式版为 **v1.0.0**，沿用此前发布的双端功能。旧版用户可以直接更新，安卓无需卸载。
+## 使用许可与免责声明
+
+**非商业用途免费，源码公开，禁止商用。** 可以学习、修改和免费分享，分发时请保留版权和许可声明，修改版请标明改动。未经书面授权，不得转售、收费代制、用于商业推广或集成到商业产品中。
+
+请确保有权处理和分享素材，导出前检查结果并备份原文件。软件按现状提供，在法律允许的范围内，作者不承担因使用或无法使用软件造成的损失。依法不得免除的责任除外。第三方组件和素材保留各自的许可。
+
+[查看完整非商业许可](LICENSE) · [使用指南](Guide.txt)
 
 ## 30 秒看懂怎么做表情包
 
 这段演示用一段 14 秒的游戏录屏做出了 4 张 GIF。点击封面下载宣传片，看看如何选取人物、拆分动作和保存整组表情。
 
-[<img src="docs/cover-3x4.jpg" width="300" alt="帧趣 1.0 宣传片，自己做表情包，手机电脑都能用">](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0-demo.mp4)
+[<img src="docs/cover-3x4.jpg" width="300" alt="FrameFun 1.0 宣传片，自己做表情包，手机电脑都能用">](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-1.0.1-demo.mp4)
 
-[下载宣传片 MP4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-1.0.0-demo.mp4) · [竖屏封面 9:16](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-cover-9x16.jpg) · [图文封面 3:4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.0/FrameFun-cover-3x4.jpg)
+[下载宣传片 MP4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-1.0.1-demo.mp4) · [竖屏封面 9:16](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-cover-9x16.jpg) · [图文封面 3:4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-cover-3x4.jpg)
 
 ## 选一个设备开始
 
@@ -34,7 +40,7 @@
 <details>
 <summary>查看手机界面</summary>
 
-<img src="preview.png" width="300" alt="帧趣手机界面预览">
+<img src="preview.png" width="300" alt="FrameFun 手机界面预览">
 
 </details>
 

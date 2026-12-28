@@ -2,7 +2,7 @@ const fs=require('fs'),es=require('esbuild');
 const test=process.argv.includes('--test'),base=require('path').join(require('path').dirname(require.resolve('@mediapipe/tasks-vision')),'wasm/vision_wasm_internal.');
 const read=f=>fs.readFileSync(f,'utf8');
 const mark='data:image/png;base64,'+fs.readFileSync('site/icon192.png').toString('base64');
-let html=read('index.html').replace('/*STYLE*/',()=>read('style.css')+read('meadow.css')+':root{--mark:url('+mark+')}').replace(/<div class="brand"><svg.*?<\/svg>/,'<div class="brand"><img src="'+mark+'" alt="">').replace(/<div class="heading">.*?<\/div>/,()=>'<div class="heading">'+read('valley.svg')+'<h1>制作表情包</h1><p>把喜欢的瞬间带走</p></div>').replace('content="#f7f7fb"','content="#fffdf2"');
+let html=read('index.html').replace('/*LICENSE*/',()=>read('LICENSE').replace(/&/g,'&amp;').replace(/</g,'&lt;')).replace('/*STYLE*/',()=>read('style.css')+read('meadow.css')+':root{--mark:url('+mark+')}').replace(/<div class="brand"><svg.*?<\/svg>/,'<div class="brand"><img src="'+mark+'" alt="">').replace(/<div class="heading">.*?<\/div>/,()=>'<div class="heading">'+read('valley.svg')+'<h1>制作表情包</h1><p>免费使用 · 源码公开 · 禁止商用</p></div>').replace('content="#f7f7fb"','content="#fffdf2"');
 let js=es.buildSync({entryPoints:[test?'probe.js':'main.js'],bundle:true,minify:true,write:false,target:'es2020',format:'iife'}).outputFiles[0].text;
 let files=[['loader',base+'js'],['wasm',base+'wasm'],['weights','person.tflite']].map(([id,f])=>'<script id="'+id+'" type="application/octet-stream">'+fs.readFileSync(f).toString('base64')+'</script>').join('');
 html=html.replace('<!--BUNDLE-->',()=>files+'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>');
