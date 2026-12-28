@@ -1,17 +1,40 @@
-# 帧趣 2.0 · 表情包工坊
+# 帧趣 2.0 · 手机和电脑都能用的表情包制作工具
 
-用手机把照片和录屏做成 GIF 或 PNG。素材留在设备上，无需电脑、账号或配对。
+用照片、视频或录屏制作 **GIF 动图和 PNG 静图**。帧趣能自动识别人物、跟随移动、按动作拆分视频。你可以调整取景框、挑选片段、加上文字，再单张保存或打包下载。素材在自己的设备上处理，无需注册。
 
-[安卓下载安装包](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.apk) · [iPhone / 手机网页安装](https://xiaoqingtanglang.github.io/framefun/) · [全部下载](https://github.com/Xiaoqingtanglang/framefun/releases/tag/v2.0.0)
+[电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.html) · [安卓安装包](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.apk) · [iPhone 和浏览器在线使用](https://xiaoqingtanglang.github.io/framefun/) · [全部下载](https://github.com/Xiaoqingtanglang/framefun/releases/tag/v2.0.0)
+
+## 30 秒看懂怎么做表情包
+
+这段演示用一段 14 秒的游戏录屏做出了 4 张 GIF。点击封面下载宣传片，看看如何选取人物、拆分动作和保存整组表情。
+
+[<img src="docs/cover-3x4.jpg" width="300" alt="帧趣 2.0 宣传片，自己做表情包，手机电脑都能用">](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0-demo.mp4)
+
+[下载宣传片 MP4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0-demo.mp4) · [竖屏封面 9:16](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-cover-9x16.jpg) · [图文封面 3:4](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-cover-3x4.jpg)
+
+## 选一个设备开始
+
+| 设备 | 怎么打开 | 怎么导入素材 |
+| --- | --- | --- |
+| 电脑 | 下载离线版 HTML，用浏览器打开 | 拖入照片或视频，也可以授权浏览器录屏，停止后自动导入 |
+| 安卓手机 | Android 8.0 及以上安装 APK，建议使用新版系统 WebView | 从相册或文件中选择素材，也可用系统录屏后导入 |
+| iPhone | 用 Safari 打开网页版，轻点「分享」→「添加到主屏幕」 | 从相册选择照片、视频或系统录屏 |
+
+安卓应用内置识别模型，无需联网。iPhone 首次从主屏幕启动时请保持联网，在「使用帮助」里确认缓存完成。清理缓存后需重新联网加载。手机和电脑都能独立使用。
+
+## 做一套自己的表情包
+
+1. **选画质和格式**。聊天版文件更小，高清版保留更多细节。动图选 GIF，静图选 PNG。
+2. **框好主角**。导入素材，检查自动取景。识别不准时，拖动取景框手动调整。
+3. **选动作、加文字**。视频可以点「自动拆分动作」，逐段调整起止时间，删掉不想要的片段。照片也可以加动效。
+4. **生成并保存**。预览后单张保存，或将整组打包为 ZIP。可用的保存位置和分享方式取决于设备与浏览器。
+
+<details>
+<summary>查看手机界面</summary>
 
 <img src="preview.png" width="300" alt="帧趣手机界面预览">
 
-## 手机上手
-
-- 安卓 8.0 及以上，下载 APK 并安装。模型已内置，应用不申请联网权限。需要可用的现代 Android System WebView。安卓文件选取和保存使用系统文件窗口。
-- iPhone 用 Safari 打开安装页，轻点分享、添加到主屏幕，按系统提示作为网页 App 打开。从主屏幕首次启动时保持联网，在使用帮助中确认已缓存。清理缓存后需要重新联网加载。
-- 选择高清版或聊天版，再选择 GIF 或 PNG。用系统录屏后从相册或文件中选取素材。自动识别或分段不准时可手动调整。安卓可保存单个文件或整组 ZIP，网页端可使用系统分享或下载。
-- [电脑离线版](https://github.com/Xiaoqingtanglang/framefun/releases/download/v2.0.0/FrameFun-2.0.0.html) 保留浏览器录屏。旧 Windows 连接工具仅用于兼容历史版本，手机端无需使用。
+</details>
 
 ## 安卓构建
 
