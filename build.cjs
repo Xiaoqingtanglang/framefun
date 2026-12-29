@@ -11,4 +11,4 @@ const lic=['notices/fflate.txt','notices/gifenc.txt','notices/fix-webm-duration.
 html=html.replace('</body>',()=>'<template id="licenses">MediaPipe Tasks Vision © Google, EfficientDet Lite0 (Google MediaPipe)\nfflate, gifenc\n'+lic.replace(/</g,'&lt;')+'</template></body>');
 fs.mkdirSync('site',{recursive:true});
 fs.writeFileSync('app.html',html);
-fs.writeFileSync('site/index.html',html.replace('<!--INSTALL-->','<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon192.png">'));
+fs.writeFileSync('site/index.html',html.replace('<!--INSTALL-->','<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon192.png"><meta name="apple-mobile-web-app-title" content="FrameFun"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'));

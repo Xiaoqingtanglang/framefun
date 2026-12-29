@@ -241,3 +241,15 @@ input[type=number],input[type=text],select{border:1px solid #d7dfef;background:#
  #toast{font-size:13px}
 }
 @media(max-width:360px){.ready .actions button{padding:9px}}
+.installArea:not(:empty){margin-top:12px;text-align:center}
+.installArea span,.installArea .plain{color:#dbe6ff;font-size:13px}
+.installArea span{display:inline-block;padding:6px 0}
+.installArea #install{display:flex;justify-content:space-between;align-items:center;background:#233762;border:1px solid #6378a7;color:#fff7de;font-size:15px;border-radius:14px;min-height:48px;padding:12px 15px;width:100%}
+#install small{font-weight:500;color:#dbe6ff;font-size:12px}
+#installGuide{padding:22px;max-height:88vh;max-height:88dvh;overflow:auto}
+#installGuide h2{font-size:20px}
+#installGuide ol{padding-left:22px;line-height:1.65;margin:15px 0}
+#installGuide li{margin-bottom:8px}
+#installGuide li::marker{color:var(--pur);font-weight:700}
+#installGuide .note{line-height:1.65;padding:11px;border-radius:12px;color:#334d82}
+#installGuide button,#installGuide input{width:100%;margin-top:7px;min-height:44px;font-size:16px}

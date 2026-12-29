@@ -42,6 +42,10 @@ record.js 处理用户授权的无声屏幕采集、停止、取消、定时和�
 
 使用同一段测试视频运行 `node studio-test.cjs`，可检查星空版在不同屏幕宽度下的布局、配字预览与 PNG 像素一致性、撤销和重新编辑。截图会写到项目的上一级目录。
 
+### iPhone 主屏幕和离线测试
+
+网页构建完成后，运行 `node iphone-test.cjs` 测试 Edge 移动视口。安装 Playwright 对应的 WebKit 后，运行 `node iphone-test.cjs --webkit` 复测。两项测试都使用内置示例，在本地静态服务返回 503 时检查主屏幕模式下的重新打开、PNG 和 GIF 生成，并模拟缓存丢失与恢复。截图保存在项目上一级目录。安装步骤及 iOS 系统分享菜单还需使用实体设备验证。
+
 ## 第三方依赖与许可
 
 - @mediapipe/tasks-vision 0.10.22-rc.20250304，[Apache 2.0](../Apache.txt)。模型来自 https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite

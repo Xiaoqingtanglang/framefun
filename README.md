@@ -19,7 +19,7 @@
 | 设备 | 使用方式 |
 | --- | --- |
 | 安卓手机 | [下载 APK](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2.apk) 后安装。支持 Android 8.0 及以上，安装后可离线使用。 |
-| iPhone | 用 Safari 打开[网页版](https://xiaoqingtanglang.github.io/framefun/)，点「分享」→「添加到主屏幕」。首次打开请联网，等缓存完成。 |
+| iPhone | 用 Safari 打开 [iPhone 安装页](https://xiaoqingtanglang.github.io/framefun/#iphone)，点「共享」→「添加到主屏幕」。首次从主屏幕打开时保持联网，看到「已就绪，可离线使用」后即可断网。 |
 | 电脑 | [下载离线版 HTML](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2.html)，双击用浏览器打开，无需安装。 |
 
 ## 1.0.2 星空版
