@@ -34,10 +34,14 @@
 2. **挑选动作**　检查自动取景，拖动取景框微调。点「自动拆分动作」，预览并保留喜欢的片段。
 3. **保存表情**　按需加上文字，生成后单张保存，或把整组打包成 ZIP。
 
+### 14 秒录屏做出 4 张表情包
+
 <p align="center">
-  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-demo.mp4"><img src="docs/cover-3x4.jpg" width="234" alt="下载 30 秒演示视频，看看如何从一段游戏录屏制作四张表情"></a><br>
-  点击封面下载 30 秒操作演示（旧版界面） · 14 秒游戏录屏做出 4 张 GIF
+  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2-demo.mp4"><img src="docs/cover-3x4.jpg" width="270" alt="FrameFun 1.0.2 星空版宣传片，点击下载 30 秒竖屏视频"></a><br>
+  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2-demo.mp4">观看星空版演示（30 秒 MP4）</a>
 </p>
+
+同一段游戏录屏，挥手那张写「嗨！」，双手合十那张配「拜托啦」。看看如何在手机或电脑上导入素材、调整取景、拆分动作，再给每张 GIF 单独配字。
 
 [详细使用指南](Guide.txt)　·　[手机界面预览](preview.png)　·　[开发与构建](docs/Development.md)　·　[许可与免责声明](LICENSE)
 
