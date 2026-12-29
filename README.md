@@ -18,9 +18,15 @@
 
 | 设备 | 使用方式 |
 | --- | --- |
-| 安卓手机 | [下载 APK](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-1.0.1.apk) 后安装。支持 Android 8.0 及以上，安装后可离线使用。 |
+| 安卓手机 | [下载 APK](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2.apk) 后安装。支持 Android 8.0 及以上，安装后可离线使用。 |
 | iPhone | 用 Safari 打开[网页版](https://xiaoqingtanglang.github.io/framefun/)，点「分享」→「添加到主屏幕」。首次打开请联网，等缓存完成。 |
-| 电脑 | [下载离线版 HTML](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-1.0.1.html)，双击用浏览器打开，无需安装。 |
+| 电脑 | [下载离线版 HTML](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2.html)，双击用浏览器打开，无需安装。 |
+
+## 1.0.2 星空版
+
+![FrameFun 星空版电脑首页，左侧选择格式和尺寸，右侧导入素材](docs/desktop.png)
+
+第一次用可以点「试试示例照片」。每张表情都能单独配字，也能点「用于全部」。拆分视频或删除片段后可以撤销。回到设置更换格式和尺寸，再点「继续编辑」即可回到当前素材。
 
 ## 从录屏到表情包
 
@@ -29,8 +35,8 @@
 3. **保存表情**　按需加上文字，生成后单张保存，或把整组打包成 ZIP。
 
 <p align="center">
-  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.1/FrameFun-1.0.1-demo.mp4"><img src="docs/cover-3x4.jpg" width="234" alt="下载 30 秒演示视频，看看如何从一段游戏录屏制作四张表情"></a><br>
-  点击封面下载 30 秒演示 · 14 秒游戏录屏做出 4 张 GIF
+  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-demo.mp4"><img src="docs/cover-3x4.jpg" width="234" alt="下载 30 秒演示视频，看看如何从一段游戏录屏制作四张表情"></a><br>
+  点击封面下载 30 秒操作演示（旧版界面） · 14 秒游戏录屏做出 4 张 GIF
 </p>
 
 [详细使用指南](Guide.txt)　·　[手机界面预览](preview.png)　·　[开发与构建](docs/Development.md)　·　[许可与免责声明](LICENSE)

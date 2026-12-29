@@ -40,6 +40,8 @@ record.js 处理用户授权的无声屏幕采集、停止、取消、定时和�
 
 可在 Windows Edge 环境中将两张本地测试图片命名为 s50.jpg、z0.jpg 放在项目上一级目录，将约 14 秒的 H.264 测试视频放在项目根目录并命名为 sample.mp4，运行 `npm test`。测试服务器只监听 127.0.0.1。它验证离线重载、移动触屏布局、批量图片输出和自动分段 GIF。目录选择对话框由测试桩替换，实际写入使用临时浏览器私有目录。样本和用户素材没有随源码分发。
 
+使用同一段测试视频运行 `node studio-test.cjs`，可检查星空版在不同屏幕宽度下的布局、配字预览与 PNG 像素一致性、撤销和重新编辑。截图会写到项目的上一级目录。
+
 ## 第三方依赖与许可
 
 - @mediapipe/tasks-vision 0.10.22-rc.20250304，[Apache 2.0](../Apache.txt)。模型来自 https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite

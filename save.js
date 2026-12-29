@@ -9,7 +9,7 @@ async function storeFile(file){
  active=true;
  try{
   const state=await new Promise(resolve=>{window.nativeResult=resolve;native.choose(file.name,file.type)});
-  if(state===0)return;
+  if(state===0){$('saved').textContent='已取消保存。';return}
   if(state!==1)throw Error();
   let closed;
   try{
@@ -28,7 +28,7 @@ function download(url,name){
  let a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
 }
 function failure(e){
- if(e.name!=='AbortError')$('saved').textContent='未能保存。请检查存储权限和剩余空间，或使用下载。'
+ $('saved').textContent=e.name==='AbortError'?'已取消。':'未能保存，请检查权限和剩余空间。'
 }
 async function individual(item){
  if(native)return storeFile(item.file);
@@ -36,7 +36,7 @@ async function individual(item){
   if(window.showSaveFilePicker){
    const h=await window.showSaveFilePicker({suggestedName:item.file.name});
    await write(h,item.file);$('saved').textContent='已保存 '+item.file.name
-  }else if(systemShare([item.file]))await navigator.share({files:[item.file]});
+  }else if(results.length>1&&systemShare([item.file]))await navigator.share({files:[item.file]});
   else download(item.url,item.file.name);
  }catch(e){
   if(e.name!=='AbortError'){download(item.url,item.file.name);$('saved').textContent='系统未能打开保存窗口，已尝试浏览器下载。'}
@@ -45,29 +45,57 @@ async function individual(item){
 async function write(handle,file){
  const stream=await handle.createWritable();try{await stream.write(file);await stream.close()}catch(e){await stream.abort().catch(()=>{});throw e}
 }
+let shown=0;
+function view(i){
+ if(i<0||i>=results.length)return;
+ shown=i;
+ $('large').src=results[i].url;
+ $('viewTitle').textContent='表情 '+(i+1)+' / '+results.length;
+ $('prev').disabled=i===0;$('next').disabled=i===results.length-1;
+ $('prev').hidden=$('next').hidden=results.length===1;
+ if(!$('viewer').open)$('viewer').showModal()
+}
+$('closeView').onclick=()=>$('viewer').close();
+$('viewer').onclose=()=>{if(!$('viewer').open)$('large').removeAttribute('src')};
+$('prev').onclick=()=>view(shown-1);
+$('next').onclick=()=>view(shown+1);
+$('viewer').onkeydown=e=>{
+ if(e.key==='ArrowLeft')view(shown-1);
+ if(e.key==='ArrowRight')view(shown+1)
+};
+let touch;
+$('large').ontouchstart=e=>{touch=e.touches[0].clientX};
+$('large').ontouchend=e=>{
+ const delta=e.changedTouches[0].clientX-touch;
+ if(Math.abs(delta)>45)view(shown-(Math.sign(delta)))
+};
+$('saveOne').onclick=()=>{
+ const item=results[shown];$('viewer').close();individual(item)
+};
 export function clearResults(){
  results.forEach(r=>URL.revokeObjectURL(r.url));results=[];$('results').replaceChildren()
 }
 export function showResults(files,n){
- clearResults();
+ clearResults();$('results').classList.toggle('single',files.length===1);
  const stamp=new Date().toISOString().replace(/[^0-9]/g,'').slice(0,17);
- const dir=!native&&!!window.showDirectoryPicker;
+ const dir=files.length>1&&!native&&!!window.showDirectoryPicker;
  for(let i=0;i<files.length;i++){
   const f=files[i],id=String(i+1).padStart(2,'0'),item={file:f,url:URL.createObjectURL(f)};
   let node=document.createElement('div');node.className='card result';
-  node.innerHTML='<img loading="lazy" alt="表情 '+id+'"><div class="row"><b>表情 '+id+'</b><small>'+size(f.size)+'</small></div><button class="soft">保存单张</button>';
-  node.querySelector('img').src=item.url;node.querySelector('button').onclick=()=>individual(item);
+  node.innerHTML='<button class="zoom" aria-label="放大表情 '+id+'"><img loading="lazy" alt="表情 '+id+'"></button><div class="row"><b>表情 '+id+'</b><small>'+size(f.size)+'</small></div><button class="soft">保存这张</button>';
+  node.querySelector('img').src=item.url;node.querySelector('.zoom').onclick=()=>view(i);
+  const single=node.querySelector('.soft');single.hidden=files.length===1;single.onclick=()=>individual(item);
   $('results').append(node);results.push(item)
  }
  $('total').textContent='已生成 '+files.length+' 张表情';
  $('info').textContent=n+' × '+n+' · '+files[0].name.split('.').pop().toUpperCase()+' · 共 '+size(files.reduce((s,f)=>s+f.size,0));
- $('saved').textContent=dir?'选择文件夹后，将在其中新建一个子文件夹。':'可以使用下载功能，或在系统分享菜单中选择存储位置。';
+ $('saved').textContent=dir?'点图片可放大。选择文件夹后会新建一个子文件夹。':'点图片可放大。关闭页面前记得保存。';
  $('pickFolder').hidden=!dir;$('share').hidden=!systemShare(files);
- $('download').textContent=files.length===1?'下载文件':'打包下载 ZIP';
+ $('download').textContent=files.length===1?'保存图片':'下载 ZIP';
  $('download').className=dir?'soft':'primary';
  if(native){
   $('share').hidden=true;
-  $('saved').textContent='保存时可选择手机中的位置。';
+  $('saved').textContent='点图片可放大。保存时可选择位置。';
   $('download').textContent=files.length===1?'选择位置保存':'保存整组 ZIP';
  }
  $('share').onclick=async()=>{try{await navigator.share({files})}catch(e){failure(e)}};
@@ -83,7 +111,7 @@ export function showResults(files,n){
   finally{$('pickFolder').disabled=false}
  };
  $('download').onclick=async()=>{
-  if(files.length===1)return native?storeFile(files[0]):download(results[0].url,files[0].name);
+  if(files.length===1)return individual(results[0]);
   const name='FrameFun-'+stamp+'.zip';let handle;
   $('download').disabled=true;
   try{

@@ -119,6 +119,31 @@ export async function split(m,crop,progress){
  }
  return out
 }
+const lastLayout=new WeakMap();
+const captionFont=px=>'900 '+px+'px "Microsoft YaHei", sans-serif';
+function layoutCaption(ctx,words,n){
+  const previous=lastLayout.get(ctx);
+  if(previous?.words===words && previous.n===n)return previous;
+  // Fit wide captions on two lines without squeezing the glyphs.
+  const parts=typeof Intl.Segmenter==='function'
+    ? Array.from(new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(words),s=>s.segment)
+    : Array.from(words);
+  const font=px=>{ctx.font=captionFont(px)};
+  let px=Math.round(n*.111),lines=[words];font(px);
+  const width=t=>ctx.measureText(t).width;
+  if(width(words)>n*.94 && parts.length>1){
+   let best=Infinity;
+   for(let k=1;k<parts.length;k++){
+    const pair=[parts.slice(0,k).join('').trim(),parts.slice(k).join('').trim()];
+    const score=Math.max(...pair.map(width));
+    if(score<best && pair.every(Boolean)){best=score;lines=pair}
+   }
+  }
+  while(px>8&&Math.max(...lines.map(width))>n*.92)font(--px);
+  const result={px,lines,n,words};
+  lastLayout.set(ctx,result);
+  return result
+}
 function render(ctx,m,crop,words,phase,effect){
  const n=ctx.canvas.width,{s,x,y}=crop;
  ctx.save();ctx.fillStyle='#fff';ctx.fillRect(0,0,n,n);
@@ -129,10 +154,20 @@ function render(ctx,m,crop,words,phase,effect){
  }
  ctx.drawImage(m.el,x-s/2,y-s/2,s,s,0,0,n,n);ctx.restore();
  if(words){
-  ctx.font='900 '+Math.round(.111*n)+'px "Microsoft YaHei", sans-serif';ctx.textAlign="center";ctx.lineJoin="round";
-  ctx.strokeStyle='#1b1424';ctx.lineWidth=n*.016;ctx.fillStyle='#fff';
-  ctx.strokeText(words,n/2,n*.921,n*.92);ctx.fillText(words,n/2,n*.921,n*.92);
+  ctx.save();
+  ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle='#162421';ctx.fillStyle='#fff';
+  const {px,lines}=layoutCaption(ctx,words,n);
+  ctx.font=captionFont(px);
+  ctx.lineWidth=Math.max(2,px*.14);
+  lines.forEach((line,i)=>{
+   const y=n*.92-(lines.length-1-i)*px*1.18;
+   ctx.strokeText(line,n/2,y,n*.94);ctx.fillText(line,n/2,y,n*.94)
+  });
+  ctx.restore()
  }
+}
+export function preview(ctx,item){
+ render(ctx,item.m,item.crop,item.words)
 }
 export async function encode(entries,opt,progress){
  const {n,words,format,effect,tracking}=opt,first=entries[0],m=first.m,ctx=canvas(n).getContext('2d',{willReadFrequently:true});
@@ -162,7 +197,7 @@ export async function encode(entries,opt,progress){
     prev=fit(m,prev.x*(1-r)+target.x*r,prev.y*(1-r)+target.y*r,anchor.s);box=prev
    }
   }
-  render(ctx,item.m,box,words,i/count,m.video?null:effect);
+  render(ctx,item.m,box,item.words??words,i/count,m.video?null:effect);
   const rgba=ctx.getImageData(0,0,n,n).data;
   const palette=quantize(rgba,n===240?160:256,{format:'rgb565'});
   const idx=applyPalette(rgba,palette,'rgb565');

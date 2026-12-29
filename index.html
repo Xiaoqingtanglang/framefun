@@ -1,75 +1,83 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f7fb"><title>FrameFun 1.0</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c3d"><title>FrameFun 1.0.2</title>
 <!--INSTALL--><style>/*STYLE*/</style></head>
 <body>
 <header><div class="top">
-<div class="brand"><svg width="38" height="38" viewBox="0 0 42 42"><rect x="3" y="3" width="36" height="36" rx="12" transform="rotate(-8 21 21)" fill="#6743ed"/><path stroke="white" stroke-width="3.4" stroke-linecap="round" fill="none" d="M14 16v3m12-5v3M13 25q9 9 16-2"/><path fill="#dcfa84" d="M35 0q0 7 7 8-7 1-7 8-1-7-8-8 7-1 8-8"/></svg>FrameFun 1.0<span>Sticker Studio</span></div>
+<div class="brand"><img src="/*MARK*/" width="38" height="38" alt="">FrameFun</div>
 <div class="actions"><span class="privacy"><i data-i="shield"></i>仅在本机处理</span><button class="plain" id="help"><i data-i="help"></i>使用帮助</button></div>
 </div></header>
-<main><div class="steps"><span><b>1</b>导入素材</span><em></em><span><b>2</b>调整画面</span><em></em><span><b>3</b>保存表情</span></div>
+<main>
 <section id="start">
-<div class="heading"><h1>制作表情包</h1><p>先选清晰度和格式，再从视频或照片中提取表情。</p></div>
+<div class="paper">
+<div class="heading"><!--MEADOW--><h1>制作表情包</h1><p>照片、视频或录屏</p></div>
 <div class="workspace">
-<div class="card settings">
-<h2>清晰度</h2>
-<div class="options" id="quality">
-<button data-value="400"><i data-i="hd"></i><strong>高清版</strong><small>400 × 400 px</small></button>
-<button data-value="240" aria-pressed="true"><i data-i="chat"></i><strong>聊天版</strong><small>240 × 240 px</small></button></div>
-<h2>导出格式</h2>
-<div class="options" id="format">
-<button data-value="gif" aria-pressed="true"><i data-i="film"></i><strong>GIF 动图</strong><small>循环播放</small></button>
-<button data-value="png"><i data-i="photo"></i><strong>PNG 图片</strong><small>静态画面</small></button></div>
-<div class="note" id="desc"></div>
+<div class="settings">
+<h2 id="formatLabel">格式</h2>
+<div class="options" id="format" role="group" aria-labelledby="formatLabel">
+<button data-value="gif" aria-pressed="true"><i data-i="film"></i><strong>GIF 动图</strong></button>
+<button data-value="png" aria-pressed="false"><i data-i="photo"></i><strong>PNG 静图</strong></button></div>
+<h2 id="qualityLabel">尺寸</h2>
+<div class="options" id="quality" role="group" aria-labelledby="qualityLabel">
+<button data-value="240" aria-pressed="true"><strong>聊天版</strong><small>240 × 240</small></button>
+<button data-value="400" aria-pressed="false"><strong>高清版</strong><small>400 × 400</small></button></div>
+<p id="desc" aria-live="polite"></p>
 </div>
-<div class="card import"><div id="drop">
-<svg viewBox="0 0 320 180" class="art" aria-hidden="true">
-<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#412c86" flood-opacity=".12"/></filter></defs>
-<path d="M40 92Q0 144 85 140T255 42Q288 39 281 72" stroke="#bcb1ed" fill="none" stroke-width="2" stroke-dasharray="4 6"/>
-<g filter="url(#sh)" stroke="white" stroke-linejoin="round" stroke-width="7">
-<g transform="translate(88 92) rotate(-16)"><rect x="-48" y="-47" width="96" height="96" rx="23" fill="#d1ef84"/><path d="m-32 -12 12 7-12 6m45-13L1-5l12 6M-25 14q15 19 29 0" fill="none" stroke="#302547" stroke-width="5" stroke-linecap="round"/></g>
-<g transform="translate(228 94) rotate(16)"><rect x="-49" y="-48" width="98" height="96" rx="23" fill="#ffad8d"/><path d="M-9-4q-18-13-9-20 6-4 10 2 5-6 10-1 6 7-11 19M25-4q-18-13-9-20 6-4 10 2 5-6 10-1 6 7-11 19" fill="#392947" stroke="none"/><path d="M-4 8q11 26 24 0Z" fill="#392947" stroke="#392947" stroke-width="4"/></g>
-<g transform="translate(156 84) rotate(-5)"><rect x="-58" y="-58" width="116" height="116" rx="32" fill="#8a72fb"/><path d="M-24-17v11m37-4q8-12 16 0M-25 12q22 27 50 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M-40 4h8M31 4h8" stroke="#ffc0c7" stroke-linecap="round"/></g></g>
-<path d="M56 15q2 16 17 18-15 2-17 17-2-15-17-17 15-2 17-18M278 110q2 19 20 21-18 2-20 20-2-18-20-20 18-2 20-21" fill="#ffc94c" stroke="white" stroke-width="2"/><path d="m235 21 4-12m8 22 12-6" stroke="#9173fa" stroke-width="5" stroke-linecap="round"/>
-</svg>
-<h2>把素材拖到这里</h2><p>一段视频，或一张及多张图片</p>
-<div class="sourceButtons"><button class="primary" id="choose"><i data-i="plus"></i>选择视频或图片</button>
+<div class="import"><div id="drop">
+<div class="samples" aria-hidden="true"></div>
+<h2>把照片或视频拖到这里</h2>
+<p>可选一段视频或多张照片</p>
+<button id="resume" class="primary" hidden>继续编辑</button>
+<div class="sourceButtons"><button class="primary" id="choose"><i data-i="plus"></i>选照片或视频</button>
 <button id="record" class="soft"><span class="redDot"></span>录屏制作</button></div>
-<small>MP4、MOV、WebM、JPG、PNG、WebP 等</small>
 <input type="file" id="file" accept="image/*,video/*" multiple hidden>
 </div></div></div>
+</div>
+<div class="below"><button id="example" class="plain accent">试试示例照片</button><button class="plain" id="terms">免费使用 · 源码公开 · 禁止商用</button></div>
 </section>
 <section hidden id="editor">
-<div class="titlebar"><button id="back" class="plain"><i data-i="back"></i>返回设置</button><span id="summary"></span></div>
+<div class="titlebar"><button id="back" class="plain"><i data-i="back"></i>返回设置</button><strong>编辑表情</strong><span id="summary"></span></div>
 <div class="desk">
 <div class="card view"><div class="row"><h2 id="sourceName"></h2><button class="plain accent" id="retry">重新识别</button></div>
 <div class="stage"><canvas id="canvas" aria-label="人物取景框，拖动可调整位置"></canvas></div>
-<div id="player"><div class="row"><button class="plain" id="play">播放</button><input id="scrub" type="range" step="0.01" min="0"><output id="clock"></output></div>
-<div class="row" id="trim"><label>起点 <input type="number" id="from" min="0" step="0.01"> 秒</label><button class="plain accent" id="setA">设为起点</button><label>终点 <input type="number" id="to" min="0" step="0.01"> 秒</label><button class="plain accent" id="setB">设为终点</button></div>
+<div id="player"><div class="row"><button class="plain" id="play">播放</button><input aria-label="视频进度" id="scrub" type="range" step="0.01" min="0"><output id="clock"></output></div>
+<div id="trim">
+<div><label>起点<input type="number" id="from" min="0" step="0.01" aria-label="起点秒数"></label><button class="plain accent" id="setA">设为起点</button></div>
+<div><label>终点<input type="number" id="to" min="0" step="0.01" aria-label="终点秒数"></label><button class="plain accent" id="setB">设为终点</button></div>
+</div>
 <div id="point" class="note">移动进度条选择要保存的画面。</div></div>
+<div id="splitHere"></div>
 <div class="row tools"><label for="size">取景范围</label><input id="size" type="range" min="10" max="100" step="0.1"><button class="plain accent" id="reset">重置</button></div>
 <div id="people"></div>
 <p id="det" role="status"></p>
 </div>
 <div class="card side">
-<div class="row"><h2 id="listtitle">制作清单</h2><button class="plain accent" id="add">＋ 添加片段</button></div>
-<div id="auto"><button class="soft" id="scan"><i data-i="spark"></i>自动拆分动作</button><small>根据画面变化提取候选片段，之后可微调。</small></div>
-<div id="list"></div>
+<div class="row"><h2 id="listtitle">片段</h2><button class="plain accent" id="add">＋ 添加片段</button></div>
+
+<div id="auto"><button class="soft" id="scan"><i data-i="cut"></i>自动拆分动作</button><small>拆分整段视频，再挑喜欢的动作。</small></div>
+<div id="list"></div><button id="undo" class="plain accent" hidden></button>
 <div id="effects"><label for="effect">照片动效</label><select id="effect"><option value="pulse">轻轻放大</option><option value="bounce">上下弹跳</option><option value="shake">左右摇摆</option><option value="slides">多图轮播</option></select></div>
-<label id="trackRow"><input id="track" type="checkbox" checked> 自动跟随人物移动</label>
-<label for="words">表情文字 <small>选填，应用于全部</small></label><input type="text" id="words" maxlength="32" placeholder="比如：收到啦！">
-<button class="primary" id="make"></button>
+<label id="trackRow"><input id="track" type="checkbox" checked> 跟随人物 <small id="trackHint"></small></label>
+<div class="caption">
+<canvas id="mini" width="240" height="240" aria-label="当前画面和配字预览"></canvas>
+<div><label for="words">配字</label><input id="words" type="text" maxlength="32" placeholder="给这张加点字" autocomplete="off">
+<button id="applyWords" class="plain accent" hidden>用于全部</button></div></div>
+<div class="makebar"><button class="plain accent" id="jump">配字</button><button class="primary" id="make"></button></div>
 </div></div>
 </section>
 <section hidden id="done">
 <div class="titlebar"><button class="plain" id="edit"><i data-i="back"></i>继续调整</button><button class="plain accent" id="restart">制作下一组</button></div>
 <div class="card ready"><div><h1 id="total"></h1><p id="info"></p></div>
-<div class="actions"><button id="pickFolder" class="primary"><i data-i="folder"></i>选择文件夹保存</button><button id="download" class="soft">打包下载</button><button id="share" class="soft">系统分享</button></div></div>
+<div class="actions"><button id="pickFolder" class="primary"><i data-i="folder"></i>保存到文件夹</button><button id="download" class="soft">打包下载</button><button id="share" class="soft">分享</button></div></div>
 <p id="saved" role="status"></p><div id="results"></div>
 </section>
 </main>
-<dialog id="how"><h2>使用帮助</h2><h3>导入与识别</h3><p>照片可多选。浏览器需要能播放所选视频，无法读取时请换用 H.264 编码的 MP4。人物识别使用本机模型，游戏角色或遮挡可能导致漏检。拖动取景框并调整范围即可手动选人。</p>
-<h3>视频与图片</h3><p>选择 GIF 时，设置片段起点和终点。自动拆分会按画面变化推荐多个动作，请核对后再制作。选择 PNG 时，每项保存进度条所在画面。单张照片可添加动态效果，多张可做轮播。</p>
+<dialog id="viewer" aria-label="查看表情">
+<div class="row"><h2 id="viewTitle"></h2><button id="closeView" class="plain">关闭</button></div>
+<img id="large" alt="放大预览"><div class="row"><button class="plain" id="prev">上一张</button><button class="primary" id="saveOne">保存这张</button><button class="plain" id="next">下一张</button></div></dialog>
+<dialog id="how"><h2>使用帮助</h2><h3>导入与识别</h3><p>可选多张照片。浏览器需要能播放所选视频，无法读取时请换用 H.264 编码的 MP4。人物识别使用本机模型，游戏角色或遮挡可能导致漏检。拖动取景框并调整范围即可手动选人。</p>
+<h3>视频与图片</h3><p>返回设置可改格式和尺寸。只要不关闭页面或更换素材，点「继续编辑」就能接着做。选择 GIF 时，设置片段起点和终点。自动拆分会按画面变化推荐多个动作，请核对后再制作。选择 PNG 时，每项保存进度条所在画面。单张照片可添加动态效果，多张可做轮播。</p>
+<h3>配字和预览</h3><p>每张表情可以写不同的字。点「用于全部」可统一配字，点撤销可恢复上一次的修改。配字旁显示当前帧，动效和人物跟随请在生成后查看。点成品可放大，左右滑动可以换图。</p>
 <h3>保存到设备</h3><p>支持文件夹选择时可直接写入。其他设备请使用系统分享、存储到文件或下载。若浏览器直接下载，可在设置中开启下载前询问位置。保存前请不要关闭页面。</p>
 <div class="notice" role="note">
 <strong>使用风险与免责声明</strong>
@@ -79,7 +87,7 @@
 </div>
 <p id="offline"></p><button class="primary" id="understand">知道了</button></dialog>
 <dialog id="busy"><h2 id="doing"></h2><progress id="progress" max="1"></progress><p id="detail"></p><button class="soft" id="stop">取消</button></dialog>
-<dialog id="confirm"><h2>重新生成动作清单？</h2><p>分析完成后将替换当前清单和取景设置。中途取消会保留已有调整。</p><div class="actions"><button class="soft" id="no">取消</button><button class="primary" id="yes">继续</button></div></dialog>
+<dialog id="confirm"><h2>重新拆分视频？</h2><p>将按画面变化重新分段，替换原有片段和配字。拆分后可以撤销。</p><div class="actions"><button class="soft" id="no">取消</button><button class="primary" id="yes">继续</button></div></dialog>
 <div id="toast" hidden role="alert"></div>
 <dialog id="capture" aria-labelledby="capTitle">
 <div class="row"><h2 id="capTitle">录屏制作</h2><button class="plain" id="capClose" aria-label="关闭">关闭</button></div>

@@ -1,7 +1,7 @@
 import fixDuration from 'fix-webm-duration';
 export function setupCapture(accept){
  const $=id=>document.getElementById(id),dialog=$('capture');
- const supported=!!(navigator.mediaDevices?.getDisplayMedia&&window.MediaRecorder);
+ const supported=!window.FrameSave&&!!(navigator.mediaDevices?.getDisplayMedia&&window.MediaRecorder);
  const ua=navigator.userAgent;
  const guide=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?
  '打开控制中心，轻点「屏幕录制」，倒计时后播放动作。录完点屏幕顶部的录制标记并停止。':
@@ -9,14 +9,18 @@ export function setupCapture(accept){
  /Mac/.test(ua)?'按 Shift + Command + 5，选择录制区域并点「录制」。播放动作后点菜单栏的停止按钮。':
  /Windows/.test(ua)?'打开要录制的游戏或应用，按 Win + Alt + R 开始，再按一次停止。若系统启用了 Xbox Game Bar，可在「视频」里的「捕获」文件夹找到录像。':
  '使用设备自带的屏幕录制工具，录下需要的动作并保存。';
- $('sysText').textContent=guide+'\n\n回到FrameFun，点下方按钮，在相册或文件中选取刚才的视频。';
+ $('sysText').textContent=guide+'\n\n回到 FrameFun，从相册选取刚录好的视频。';
  let session=null;
  function showGuide(message='',fallback=false){
   $('capGuide').hidden=false;$('live').hidden=true;$('capClose').hidden=false;
   $('direct').hidden=!supported;$('sysGuide').open=!supported||fallback;
   $('capError').textContent=message;$('capError').hidden=!message;
  }
- $('record').onclick=()=>{showGuide(supported?'':'当前浏览器不支持直接录屏，请按下面的步骤录好后导入。');dialog.showModal()};
+ if(!supported){
+  $('record').innerHTML='<span class="redDot"></span>录屏导入';
+  $('capTitle').textContent='导入录屏'
+ }
+ $('record').onclick=()=>{showGuide();dialog.showModal()};
  $('capClose').onclick=()=>dialog.close();
  dialog.oncancel=e=>{if(session)e.preventDefault()};
  $('capFile').onclick=()=>$('sysFile').click();
