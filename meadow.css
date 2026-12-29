@@ -10,3 +10,7 @@ body{min-height:100vh;background:radial-gradient(#dce9cc 1px,transparent 1.6px) 
 
 
 .brand{white-space:nowrap}@media(max-width:440px){.brand{font-size:17px;gap:5px}}@media(max-width:370px){.privacy{display:none!important}}
+#how .notice{margin:16px 0;padding:14px;border-radius:16px;border:1px solid #c2d9b5;background:#f1f7e6;color:#21463c}
+#how .notice p{margin:7px 0 10px;line-height:1.65;font-size:14px;color:#324d44}
+#how .notice summary{cursor:pointer;line-height:1.6;font-weight:700;color:#156350;padding:9px 0}
+#how .licenseText{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75}
