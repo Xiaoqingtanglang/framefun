@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c3d"><title>FrameFun 1.0.2</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111c3d"><title>FrameFun 1.0</title>
 <!--INSTALL--><style>/*STYLE*/</style></head>
 <body>
 <header><div class="top">
@@ -28,7 +28,9 @@
 <h2>把照片或视频拖到这里</h2>
 <p>可选一段视频或多张照片</p>
 <button id="resume" class="primary" hidden>继续编辑</button>
-<div class="sourceButtons"><button class="primary" id="choose"><i data-i="plus"></i>选照片或视频</button>
+<button id="quick" class="primary"><span>一键制作</span><small>选照片或视频，自动生成</small></button>
+<input type="file" id="quickFile" accept="image/*,video/*" multiple hidden>
+<div class="sourceButtons"><button class="soft" id="choose"><i data-i="plus"></i>手动编辑</button>
 <button id="record" class="soft"><span class="redDot"></span>录屏制作</button></div>
 <input type="file" id="file" accept="image/*,video/*" multiple hidden>
 </div></div></div>
@@ -54,14 +56,21 @@
 <div class="card side">
 <div class="row"><h2 id="listtitle">片段</h2><button class="plain accent" id="add">＋ 添加片段</button></div>
 
-<div id="auto"><button class="soft" id="scan"><i data-i="cut"></i>自动拆分动作</button><small>拆分整段视频，再挑喜欢的动作。</small></div>
+<div id="auto"><button class="soft" id="scan"><i data-i="cut"></i>自动拆分动作</button><button id="finish" class="primary">一键完成</button><small>一键完成会拆分整段视频，并直接生成表情。</small></div>
 <div id="list"></div><button id="undo" class="plain accent" hidden></button>
 <div id="effects"><label for="effect">照片动效</label><select id="effect"><option value="pulse">轻轻放大</option><option value="bounce">上下弹跳</option><option value="shake">左右摇摆</option><option value="slides">多图轮播</option></select></div>
 <label id="trackRow"><input id="track" type="checkbox" checked> 跟随人物 <small id="trackHint"></small></label>
 <div class="caption">
+<div class="captionHead"><h2>配字</h2><label class="captionToggle"><span id="captionState">显示文字</span><input id="showCaption" aria-label="显示配字" type="checkbox" role="switch" checked></label></div>
+<div class="captionPreview">
 <canvas id="mini" width="240" height="240" aria-label="当前画面和配字预览"></canvas>
-<div><label for="words">配字</label><input id="words" type="text" maxlength="32" placeholder="给这张加点字" autocomplete="off">
-<button id="applyWords" class="plain accent" hidden>用于全部</button></div></div>
+<div class="captionInput"><input id="words" type="text" maxlength="32" placeholder="给这张加点字" autocomplete="off">
+<button id="applyWords" class="plain accent" hidden>统一文字</button></div>
+<p id="captionHint" hidden>这张不加字。重新开启可恢复配字。</p>
+</div>
+<div id="fontStyles" role="group" aria-label="字体款式"></div>
+<div class="captionActions"><button id="applyStyle" class="plain accent" hidden>统一字体</button><button id="applyVisibility" class="plain accent" hidden>整组隐藏配字</button></div>
+</div>
 <div class="makebar"><button class="plain accent" id="jump">配字</button><button class="primary" id="make"></button></div>
 </div></div>
 </section>
@@ -75,9 +84,12 @@
 <dialog id="viewer" aria-label="查看表情">
 <div class="row"><h2 id="viewTitle"></h2><button id="closeView" class="plain">关闭</button></div>
 <img id="large" alt="放大预览"><div class="row"><button class="plain" id="prev">上一张</button><button class="primary" id="saveOne">保存这张</button><button class="plain" id="next">下一张</button></div></dialog>
-<dialog id="how"><h2>使用帮助</h2><h3>导入与识别</h3><p>可选多张照片。浏览器需要能播放所选视频，无法读取时请换用 H.264 编码的 MP4。人物识别使用本机模型，游戏角色或遮挡可能导致漏检。拖动取景框并调整范围即可手动选人。</p>
+<dialog id="how"><h2>FrameFun 1.0 使用帮助</h2><h3>一键制作</h3><p>选好格式和尺寸，点「一键制作」再选素材。视频会自动拆分，照片会逐张取景。完成后可直接保存或「继续调整」。默认不添加文字。想自己选取片段，可以从「手动编辑」开始。</p><h3>导入与识别</h3><p>可选多张照片。浏览器需要能播放所选视频，无法读取时请换用 H.264 编码的 MP4。人物识别使用本机模型，游戏角色或遮挡可能导致漏检。拖动取景框并调整范围即可手动选人。</p>
 <h3>视频与图片</h3><p>返回设置可改格式和尺寸。只要不关闭页面或更换素材，点「继续编辑」就能接着做。选择 GIF 时，设置片段起点和终点。自动拆分会按画面变化推荐多个动作，请核对后再制作。选择 PNG 时，每项保存进度条所在画面。单张照片可添加动态效果，多张可做轮播。</p>
-<h3>配字和预览</h3><p>每张表情可以写不同的字。点「用于全部」可统一配字，点撤销可恢复上一次的修改。配字旁显示当前帧，动效和人物跟随请在生成后查看。点成品可放大，左右滑动可以换图。</p>
+<h3>配字和预览</h3><p>不想加字可以留空或关闭「显示文字」。关掉后会保留原文和字体，导出时不显示。每张都能单独选字体。「统一字体」不改文字，「统一文字」不改字体。整组操作可以撤销。配字旁显示当前帧，动效和人物跟随请在生成后查看。</p>
+<details><summary>配字字体与许可</summary><div class="licenseText">泡泡、蜜桃使用站酷快乐体，手写使用马善政楷书，黄油使用站酷庆科黄油体，清宋使用站酷小薇体。字体采用 SIL Open Font License 1.1，部分生僻字由系统字体补足。
+
+/*FONTS*/</div></details>
 <h3>保存到设备</h3><p>支持文件夹选择时可直接写入。其他设备请使用系统分享、存储到文件或下载。若浏览器直接下载，可在设置中开启下载前询问位置。保存前请不要关闭页面。</p>
 <div class="notice" role="note">
 <strong>使用风险与免责声明</strong>

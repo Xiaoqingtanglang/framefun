@@ -1,5 +1,5 @@
 const prefix='framefun-'+self.registration.scope;
-const revision='1.0.2-ios1';
+const revision='1.0-quick-204';
 const version=prefix+'-'+revision;
 const assets=['./index.html','./app.webmanifest','./icon192.png','./icon512.png'];
 async function populate(cache){

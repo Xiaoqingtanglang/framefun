@@ -104,11 +104,24 @@ input[type=number],input[type=text],select{border:1px solid #d7dfef;background:#
 #effects label{margin:0;white-space:nowrap}
 #trackRow{display:flex;align-items:center;gap:6px}
 .side label{margin:10px 0 6px}
-.caption{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
-.caption>div{flex:1;min-width:0}
-.caption label{margin:0 0 5px}
-#mini{width:96px;border-radius:12px;background:#f6f8ff;box-shadow:0 0 0 1px #27463816}
-#applyWords{padding:5px 0;font-weight:500;font-size:13px}
+.caption{border-top:1px solid var(--line);padding-top:7px;margin-top:14px}
+.captionHead,.captionPreview,.captionActions,.caption .captionToggle{display:flex;align-items:center;gap:12px}
+.captionHead,.captionActions{justify-content:space-between}
+.caption .captionToggle{min-height:44px;margin:0;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}
+#showCaption{appearance:none;-webkit-appearance:none;width:42px;height:25px;padding:3px;border:0;margin:0;border-radius:18px;background:#79849e;cursor:pointer}
+#showCaption:checked{background:var(--pur)}
+#showCaption:before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #19224455}
+#showCaption:checked:before{transform:translateX(17px)}
+.captionPreview{margin-top:6px}
+.captionInput,#captionHint{flex:1;min-width:0}
+#captionHint{font-size:14px;line-height:1.6}
+#mini{width:112px;border-radius:12px;background:#f6f8ff;box-shadow:0 0 0 1px #27463816}
+#applyWords,.captionActions .plain{padding:5px 0;font-size:14px;min-height:40px}
+#fontStyles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 3px}
+#fontStyles button{position:relative;padding:5px 0;min-height:48px;border-radius:11px;background:#f5f7fc;border:1px solid #d6deef;color:var(--fill);-webkit-text-stroke:3px var(--edge);paint-order:stroke fill}
+#fontStyles button[aria-pressed=true]{background:#e9efff;border-color:#365ab6;box-shadow:inset 0 0 0 1px #365ab6}
+#fontStyles button[aria-pressed=true]:after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--pur)}
+@supports not (paint-order:stroke fill){#fontStyles button{-webkit-text-stroke:0;text-shadow:-1px -1px var(--edge),1px -1px var(--edge),-1px 1px var(--edge),1px 1px var(--edge)}}
 #make{min-height:50px;font-size:16px;margin-top:17px}
 #results.single{grid-template-columns:min(100%,380px);justify-content:center}
 .result .zoom{display:block;width:100%;padding:0;cursor:zoom-in;border-radius:13px}
@@ -182,7 +195,7 @@ input[type=number],input[type=text],select{border:1px solid #d7dfef;background:#
  #clock{font-size:12px}
  #sourceName{font-size:14px}
  .desk .card{padding:13px}
- #mini{width:94px}
+ #mini{width:min(30vw,124px)}
  #edit,#restart,#back,#retry,#reset,#add,.below .plain{min-height:40px}
  .titlebar strong{font-size:15px}
  #summary{font-size:11px}
@@ -253,3 +266,18 @@ input[type=number],input[type=text],select{border:1px solid #d7dfef;background:#
 #installGuide li::marker{color:var(--pur);font-weight:700}
 #installGuide .note{line-height:1.65;padding:11px;border-radius:12px;color:#334d82}
 #installGuide button,#installGuide input{width:100%;margin-top:7px;min-height:44px;font-size:16px}
+#drop #quick{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:355px;margin-bottom:10px;min-height:54px;padding:12px;font-size:18px}
+#quick small{font-weight:500;font-size:13px;color:#f4f7ff;border-left:1px solid #ffffff70;padding-left:12px}
+#drop .sourceButtons{max-width:355px}
+#drop .sourceButtons button{flex:1;min-width:0;padding-inline:6px}
+#auto{display:grid;grid-template-columns:1.22fr 1fr;gap:8px}
+#auto button{padding:10px 5px;white-space:nowrap}
+#auto button:first-child:has(+[hidden]){grid-column:1/-1}
+#auto small{grid-column:1/-1;margin:0}
+#auto #finish,#splitHere #auto #finish{color:white;background:#385aba}
+#auto #finish:hover,#splitHere #auto #finish:hover{background:#2f4ca0}
+@media(max-width:375px){
+ #drop #quick{font-size:16px;gap:7px;padding:10px 5px}
+ #quick small{font-size:12px;padding-left:7px}
+ #splitHere #auto button{font-size:13px;padding-inline:2px}
+}

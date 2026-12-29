@@ -1,3 +1,4 @@
+import {createStyleButtons} from './captions.js';
 import {stickers,examples} from './examples.js';
 import {preview,open,clamp,tick,frame,fit,people,seek,thumb,split,encode} from './media.js';
 import {clearResults,showResults} from './save.js';
@@ -41,7 +42,7 @@ placeSplit();
 if(narrow.addEventListener)narrow.addEventListener('change',placeSplit);
 else narrow.addListener(placeSplit);
 $('jump').onclick=()=>{
- $('words').focus({preventScroll:true});$('words').closest('.caption').scrollIntoView({block:'center'})
+ (current().showCaption===false?$('showCaption'):$('words')).focus({preventScroll:true});$('words').closest('.caption').scrollIntoView({block:'center'})
 };
 $('terms').onclick=()=>{
  $('help').click();$('licenseDetails').open=true;
@@ -71,13 +72,15 @@ function draft(active){
  $('resume').hidden=!active;$('example').hidden=active;
  $('drop').classList.toggle('draft',active);
  $('drop').querySelector('p').textContent=active?'换素材会替换这次编辑。':'可选一段视频或多张照片';
- $('choose').className=active?'soft':'primary'
+ $('quick').hidden=active
 }
 $('resume').onclick=()=>{if(entries.length){page(1);select(index)}};
+$('quick').onclick=()=>$('quickFile').click();
+$('quickFile').onchange=e=>{const f=[...e.target.files];e.target.value='';accept(f,false,true)};
 $('choose').onclick=()=>$('file').click();$('drop').onclick=e=>{if(!e.target.closest('input,button'))$('file').click()};
 $('file').onchange=e=>{const f=[...e.target.files];e.target.value='';accept(f)};
 $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('drop').ondragleave=()=>$('drop').classList.remove('over');
-$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');accept([...e.dataTransfer.files])};
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');accept([...e.dataTransfer.files],false,!!e.target.closest('#quick'))};
 function release(){
  pause();clearResults();forget();draft(false);for(const m of media){
   if(m.video){m.el.onseeked=m.el.ontimeupdate=m.el.onloadeddata=m.el.onerror=null;m.el.removeAttribute('src');m.el.load()}
@@ -87,25 +90,26 @@ function release(){
 }
 async function makeEntry(m,a,b,t){
  await seek(m,t);const boxes=await people(m);
- return {m,a,b,t,boxes,crop:frame(m,boxes?.[0]),pic:thumb(m),custom:false,words:''}
+ return {m,a,b,t,boxes,crop:frame(m,boxes?.[0]),pic:thumb(m),custom:false,words:'',showCaption:true,captionStyle:'classic'}
 }
-function accept(files,demo=false){
+function accept(files,demo=false,automatic=false){
  if(loading||!files.length)return;
  const videos=files.filter(f=>f.type.startsWith('video/')||/\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(f.name));
  if(videos.length&&files.length>1)return notify('一次可处理一段视频，或多张图片，请分开选择。');
- task('正在读取素材',async()=>{
+ task(automatic?'正在一键制作':'正在读取素材',async()=>{
+  const portion=automatic?.12:1;
   const fresh=[],items=[];
   try{
    for(const f of files){
-    status(items.length/files.length,'正在读取 '+(items.length+1)+' / '+files.length);
+    status(portion*items.length/files.length,'正在读取 '+(items.length+1)+' / '+files.length);
     const m=await open(f,!!videos.length);fresh.push(m);
     const end=Math.min(m.d,3);
-    let item=demo?{m,a:0,b:0,t:0,boxes:[],crop:fit(m,m.w/2,m.h/2,m.w),pic:thumb(m),words:'',demo:true}
+    let item=demo?{m,a:0,b:0,t:0,boxes:[],crop:fit(m,m.w/2,m.h/2,m.w),pic:thumb(m),words:'',showCaption:true,captionStyle:'classic',demo:true}
        :await makeEntry(m,0,end,Math.min(m.d*.25,.32));
     if(m.video&&!item.boxes?.length&&m.d>1.5)item=await makeEntry(m,0,end,Math.min(m.d/2,1.2));
-    items.push(item);status(items.length/files.length,'已读取 '+items.length+' 项');await tick()
+    items.push(item);status(portion*items.length/files.length,'已读取 '+items.length+' 项');await tick()
    }
-   status(1,'完成');
+   status(portion,'素材读取完成');
    release();media=fresh;entries=items;
    if(movie()){
     const v=media[0].el;
@@ -113,11 +117,12 @@ function accept(files,demo=false){
     v.onended=pause;
    }
    $('effect').querySelector('[value=slides]').disabled=entries.length<2;
-   page(1);select(0)
+   if(!automatic){page(1);select(0)}
   }catch(e){
    if(media===fresh)release();else for(const m of fresh)URL.revokeObjectURL(m.url);
    throw e
   }
+  if(automatic)await complete(true)
  })
 }
 $('back').onclick=()=>{pause();draft(true);page(0)};
@@ -131,18 +136,44 @@ function refresh(){
 $('words').oninput=()=>{
  current().words=$('words').value.trim();refresh();syncCaption()
 };
-function syncCaption(){
- const c=current();
- $('applyWords').disabled=entries.every(entry=>entry.words===c.words);
- $('applyWords').textContent=c.words?'用于全部 '+entries.length+' 张':'清空全部配字'
-}
-$('applyWords').onclick=()=>{
- const words=current().words;
- if(entries.every(item=>item.words===words))return;
- remember('撤销整组配字');
- entries=entries.map(item=>({...item,words}));syncCaption();
- notify(words?'已给全部表情加上相同的文字':'已清除全部配字')
+$('showCaption').onchange=()=>{
+ current().showCaption=$('showCaption').checked;syncCaption();refresh()
 };
+function syncCaption(){
+ const c=current(),group=entries.length>1;
+ const visible=c.showCaption;
+ $('showCaption').checked=visible;
+ $('captionState').textContent=visible?'显示文字':'不加文字';
+ $('words').parentElement.hidden=!visible;
+ $('captionHint').hidden=visible;
+ $('captionHint').textContent=c.words?'已隐藏这张的文字，重新开启可恢复。':'这张表情不加字。';
+ $('fontStyles').hidden=!visible;
+ if(visible&&!$('fontStyles').childElementCount){
+  createStyleButtons($('fontStyles'),id=>{
+   current().captionStyle=id;syncCaption();refresh()
+  },refresh)
+ }
+ for(const button of $('fontStyles').children){
+  button.setAttribute('aria-pressed',String(button.dataset.style===c.captionStyle))
+ }
+ $('applyWords').hidden=!group||!visible;
+ $('applyWords').disabled=entries.every(entry=>entry.words===c.words);
+ $('applyWords').textContent=c.words?'统一文字':'清空整组文字';
+ $('applyStyle').hidden=!group||!visible;
+ $('applyStyle').disabled=entries.every(entry=>entry.captionStyle===c.captionStyle);
+ $('applyVisibility').hidden=!group||entries.every(entry=>entry.showCaption===visible);
+ $('applyVisibility').textContent=visible?'整组显示文字':'整组隐藏文字'
+}
+function applyToGroup(key,action){
+ const value=current()[key];
+ if(entries.every(item=>item[key]===value))return;
+ remember('撤销'+action);
+ entries=entries.map(item=>({...item,[key]:value}));
+ syncCaption();refresh();notify('已'+action)
+}
+$('applyWords').onclick=()=>applyToGroup('words',current().words?'统一整组文字':'清空整组文字');
+$('applyStyle').onclick=()=>applyToGroup('captionStyle','统一整组字体');
+$('applyVisibility').onclick=()=>applyToGroup('showCaption',current().showCaption?'显示整组文字':'隐藏整组文字');
 const cv=$('canvas'),g=cv.getContext('2d');
 function paint(){
  const item=current();if(!item)return;
@@ -191,6 +222,8 @@ $('reset').onclick=()=>{let c=current();c.crop=frame(c.m,c.boxes?.[0]);c.custom=
 $('retry').onclick=()=>task('正在识别当前画面',async()=>{let c=current();const boxes=await people(c.m);status(1,'完成');c.boxes=boxes;$('reset').click()});
 function buttonText(){
  const slides=!movie()&&gif()&&$('effect').value==='slides';
+ $('finish').hidden=!movie()||entries.length!==1||!!current()?.split;
+ $('auto').querySelector('small').hidden=$('finish').hidden;
  $('make').textContent='生成 '+(slides?1:entries.length)+' 张'+(gif()?' GIF 动图':' PNG 图片')
 }
 function renderList(){
@@ -215,7 +248,7 @@ function renderList(){
 $('effect').onchange=buttonText;
 function select(i){
  pause();index=i;let c=current(),m=c.m;
- $('words').value=c.words;c.pausedHere=false;$('applyWords').hidden=entries.length<2;
+ $('words').value=c.words;c.pausedHere=false;
  $('listtitle').textContent=(movie()?(gif()?'视频片段':'截取画面'):'照片')+' · '+entries.length;
  $('scrub').style.setProperty('--a',gif()?100*c.a/(m.d||1)+'%':'0%');
  $('scrub').style.setProperty('--b',gif()?100*c.b/(m.d||1)+'%':'100%');
@@ -267,37 +300,60 @@ $('add').onclick=()=>task('添加画面',async()=>{
  let m=current().m,t=m.el.currentTime;
  if(gif()&&t>=current().a&&t<current().b-.1&&current().b<m.d-.1)t=current().b;
  const a=Math.min(t,Math.max(0,m.d-.1)),c=await makeEntry(m,a,Math.min(a+3,m.d),a);
+ c.showCaption=current().showCaption;c.captionStyle=current().captionStyle;
  status(1,'已添加');forget();entries.push(c);select(entries.length-1)
 });
 $('scan').onclick=()=>{pause();$('confirm').querySelector('h2').textContent=entries.length>1?'重新拆分视频？':'拆分整段视频？';$('confirm').querySelector('p').textContent='按画面变化分段，拆分后可以撤销。'+(entries.some(item=>item.words)||entries.length>1?'原有片段和配字会被替换。':'')+(current().custom?'各段沿用当前的手动取景。':'');$('confirm').showModal()};
 $('no').onclick=()=>$('confirm').close();
+async function splitCurrent(progress,quick=false){
+   const m=current().m,ranges=await split(m,current().crop,progress),next=[];
+   for(const s of ranges){
+    progress(.76+.24*next.length/ranges.length,'正在定位人物 · '+(next.length+1)+' / '+ranges.length);
+    const entry=await makeEntry(m,s.a,s.b,s.t);
+    entry.showCaption=current().showCaption;entry.captionStyle=current().captionStyle;
+    if(current().custom){entry.custom=true;entry.crop={...current().crop}}
+    entry.split=true;if(quick)entry.words=current().words;
+    next.push(entry)
+   }
+   progress(1,'已完成拆分');
+   remember('撤销拆分');entries=next;index=0
+}
 $('yes').onclick=()=>{
  $('confirm').close();task('正在拆分动作',async()=>{
   try{
-   const m=current().m,ranges=await split(m,current().crop,status),next=[];
-   for(const s of ranges){
-    status(.76+.24*next.length/ranges.length,'正在定位人物 · '+(next.length+1)+' / '+ranges.length);
-    const entry=await makeEntry(m,s.a,s.b,s.t);
-    if(current().custom){entry.custom=true;entry.crop={...current().crop}}
-    next.push(entry)
-   }
-   status(1,'完成');remember('撤销拆分');entries=next;index=0;notify('已拆成 '+entries.length+' 段，可逐段调整。')
+   await splitCurrent(status);
+   notify('已拆成 '+entries.length+' 段，可逐段调整。')
   }finally{select(index)}
  })
 };
-$('make').onclick=()=>task('正在制作表情包',async()=>{
+async function complete(imported){
+ const start=imported?.12:0,mid=movie()?.49:start;
+ try{
+  if(movie()){
+   $('doing').textContent='正在自动取景和拆分动作';
+   await splitCurrent((f,t)=>status(start+(mid-start)*f,t),true)
+  }
+  $('doing').textContent='正在生成表情包';
+  await generate((f,t)=>status(mid+(1-mid)*f,t))
+ }catch(e){
+  page(1);select(index);throw e
+ }
+}
+$('finish').onclick=()=>task('正在一键制作',()=>complete(false));
+$('make').onclick=()=>task('正在制作表情包',()=>generate(status));
+async function generate(progress){
  const effect=movie()?null:$('effect').value,slides=gif()&&effect==='slides',files=[];
  const jobs=slides?[entries]:entries.map(x=>[x]);
  const options={n,format,effect,tracking:$('track').checked};
  try{
   for(const [i,job] of jobs.entries()){
-   const blob=await encode(job,{...options,words:job[0].words},(f,msg)=>status((i+f)/jobs.length,'第 '+(i+1)+' / '+jobs.length+' 张 · '+msg));
-   status((i+1)/jobs.length,'正在整理文件…');
+   const blob=await encode(job,options,(f,msg)=>progress((i+f)/jobs.length,'第 '+(i+1)+' / '+jobs.length+' 张 · '+msg));
+   progress((i+1)/jobs.length,'正在整理文件…');
    files.push(new File([blob],'FrameFun-'+String(i+1).padStart(2,'0')+'.'+format,{type:blob.type}));await tick()
   }
-  status(1,'完成');showResults(files,n);page(2)
+  progress(1,'完成');showResults(files,n);page(2)
  }finally{if(!$('editor').hidden)select(index)}
-});
+}
 import {setupCapture} from './record.js';
 setupCapture(accept);
 config();page(0);

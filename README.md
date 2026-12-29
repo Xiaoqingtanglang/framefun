@@ -2,7 +2,7 @@
   <img src="site/icon192.png" width="80" alt="">
 </p>
 
-<h1 align="center">FrameFun</h1>
+<h1 align="center">FrameFun 1.0</h1>
 
 <p align="center">
   用手机或电脑，把照片、视频和录屏做成 GIF 动图或 PNG 表情。<br>
@@ -18,30 +18,29 @@
 
 | 设备 | 使用方式 |
 | --- | --- |
-| 安卓手机 | [下载 APK](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2.apk) 后安装。支持 Android 8.0 及以上，安装后可离线使用。 |
+| 安卓手机 | [下载 APK](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0/FrameFun-1.0.apk) 后安装。支持 Android 8.0 及以上，安装后可离线使用。 |
 | iPhone | 用 Safari 打开 [iPhone 安装页](https://xiaoqingtanglang.github.io/framefun/#iphone)，点「共享」→「添加到主屏幕」。首次从主屏幕打开时保持联网，看到「已就绪，可离线使用」后即可断网。 |
-| 电脑 | [下载离线版 HTML](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2.html)，双击用浏览器打开，无需安装。 |
+| 电脑 | [下载离线版 HTML](https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0/FrameFun-1.0.html)，双击用浏览器打开，无需安装。 |
 
-## 1.0.2 星空版
+## 1.0 星空版
 
 ![FrameFun 星空版电脑首页，左侧选择格式和尺寸，右侧导入素材](docs/desktop.png)
 
-第一次用可以点「试试示例照片」。每张表情都能单独配字，也能点「用于全部」。拆分视频或删除片段后可以撤销。回到设置更换格式和尺寸，再点「继续编辑」即可回到当前素材。
+选好 GIF 动图或 PNG 静图、聊天版或高清版，点 **一键制作**。选一段视频或多张照片，剩下的交给 FrameFun。完成后就能保存，也可以点 **继续调整**。
 
-## 从录屏到表情包
-
-1. **导入素材**　选择聊天版或高清版，再选 GIF 或 PNG。手机从相册导入，电脑可直接拖入文件或录屏。
-2. **挑选动作**　检查自动取景，拖动取景框微调。点「自动拆分动作」，预览并保留喜欢的片段。
-3. **保存表情**　按需加上文字，生成后单张保存，或把整组打包成 ZIP。
+- **视频与录屏**　自动取景、拆分动作。手动编辑时可以调整取景和起止点，录屏导入后也能点「一键完成」。
+- **照片**　逐张自动取景。手动编辑支持放大、弹跳、摇摆和多图轮播。
+- **可选配字**　默认不写字。开启后可以给每张表情选不同的款式，关闭显示会保留原文。整组统一字体不会改掉各自的台词。
+- **保存**　支持单张保存或打包 ZIP。具体保存方式取决于设备和浏览器，关闭页面前请检查导出结果。
 
 ### 14 秒录屏做出 4 张表情包
 
 <p align="center">
-  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2-demo.mp4"><img src="docs/cover-3x4.jpg" width="270" alt="FrameFun 1.0.2 星空版宣传片，点击下载 30 秒竖屏视频"></a><br>
-  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0.2/FrameFun-1.0.2-demo.mp4">观看星空版演示（30 秒 MP4）</a>
+  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0/FrameFun-1.0-demo.mp4"><img src="docs/cover-3x4.jpg" width="270" alt="FrameFun 1.0 星空版宣传片，点击下载 30 秒竖屏视频"></a><br>
+  <a href="https://github.com/Xiaoqingtanglang/framefun/releases/download/v1.0/FrameFun-1.0-demo.mp4">观看星空版演示（30 秒 MP4）</a>
 </p>
 
-同一段游戏录屏，挥手那张写「嗨！」，双手合十那张配「拜托啦」。看看如何在手机或电脑上导入素材、调整取景、拆分动作，再给每张 GIF 单独配字。
+用《星布谷地》的录屏演示一键制作和逐张配字。不同录屏的拆分数量会有所不同。FrameFun 是玩家自制工具，与游戏官方无关。
 
 [详细使用指南](Guide.txt)　·　[手机界面预览](preview.png)　·　[开发与构建](docs/Development.md)　·　[许可与免责声明](LICENSE)
 

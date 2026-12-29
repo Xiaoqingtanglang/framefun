@@ -46,6 +46,23 @@ record.js 处理用户授权的无声屏幕采集、停止、取消、定时和�
 
 网页构建完成后，运行 `node iphone-test.cjs` 测试 Edge 移动视口。安装 Playwright 对应的 WebKit 后，运行 `node iphone-test.cjs --webkit` 复测。两项测试都使用内置示例，在本地静态服务返回 503 时检查主屏幕模式下的重新打开、PNG 和 GIF 生成，并模拟缓存丢失与恢复。截图保存在项目上一级目录。安装步骤及 iOS 系统分享菜单还需使用实体设备验证。
 
+### 一键制作和配字测试
+
+构建后运行 `node quick-test.cjs` 检查批量导入、取消、重新编辑和自动拆分。测试素材与上文相同。运行 `node caption-test.cjs` 和 `node caption-test.cjs --webkit` 检查离线字体、整组操作、预览和 PNG 像素一致性，以及轮播 GIF。
+
+## 字体
+
+[fonts](../fonts/) 目录的字体来自 Google Fonts，转换为 WOFF2 后保留原字形及映射，按各自的 SIL Open Font License 1.1 独立授权。构建时把字体和完整授权文本嵌入应用，运行时无需访问字体服务器。
+
+| 款式 | 字体来源 | 许可 |
+|---|---|---|
+| 泡泡、蜜桃 | [ZCOOL KuaiLe](https://github.com/google/fonts/tree/main/ofl/zcoolkuaile) | [OFL](../fonts/zcoolkuaile-OFL.txt) |
+| 手写 | [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) | [OFL](../fonts/mashanzheng-OFL.txt) |
+| 黄油 | [ZCOOL QingKe HuangYou](https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou) | [OFL](../fonts/zcoolqingkehuangyou-OFL.txt) |
+| 清宋 | [ZCOOL XiaoWei](https://github.com/google/fonts/tree/main/ofl/zcoolxiaowei) | [OFL](../fonts/zcoolxiaowei-OFL.txt) |
+
+经典款使用设备系统字体。软件对自有代码的非商业许可不改变第三方字体的许可。
+
 ## 第三方依赖与许可
 
 - @mediapipe/tasks-vision 0.10.22-rc.20250304，[Apache 2.0](../Apache.txt)。模型来自 https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite
